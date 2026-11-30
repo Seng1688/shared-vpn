@@ -27,9 +27,21 @@ services:
         read_only: true
         bind:
           create_host_path: false
-  app:
-    image: "${APP_IMAGE:?Set APP_IMAGE to your independently packaged tagged application image}"
+  frontend-test:
+    profiles: [frontend-test]
+    image: ikev2-vpn-frontend-test:local
+    build: ./frontend-test
     network_mode: "service:vpn"
     depends_on:
       vpn:
-        condition: service_started
+        condition: service_healthy
+    environment:
+      - AZURE_OPENAI_ENDPOINT
+      - AZURE_OPENAI_DEPLOYMENT
+      - AZURE_OPENAI_API_VERSION
+    secrets:
+      - azure_openai_api_key
+
+secrets:
+  azure_openai_api_key:
+    environment: AZURE_OPENAI_API_KEY
