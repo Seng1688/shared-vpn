@@ -1,0 +1,35 @@
+services:
+  vpn:
+    image: "${VPN_IMAGE:?Set VPN_IMAGE to the tagged VPN image}"
+    restart: unless-stopped
+    stop_grace_period: 10s
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    volumes:
+      - type: bind
+        source: "${VPN_RUNTIME_DIR:?Set VPN_RUNTIME_DIR to an absolute directory outside the checkout}/profile.conf"
+        target: /run/vpn/profile.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${VPN_RUNTIME_DIR:?Set VPN_RUNTIME_DIR to an absolute directory outside the checkout}/auth.conf"
+        target: /run/vpn/auth.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${VPN_RUNTIME_DIR:?Set VPN_RUNTIME_DIR to an absolute directory outside the checkout}/rootca.pem"
+        target: /etc/swanctl/x509ca/rootca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+  app:
+    image: "${APP_IMAGE:?Set APP_IMAGE to your independently packaged tagged application image}"
+    network_mode: "service:vpn"
+    depends_on:
+      vpn:
+        condition: service_started

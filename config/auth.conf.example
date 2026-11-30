@@ -1,0 +1,17 @@
+# Replace placeholders in an external file; protect it with mode 600.
+# Keep the identity values identical. Follow strongSwan quoting rules for secrets.
+connections {
+    vps-vpn {
+        local {
+            auth = eap-mschapv2
+            id = "REPLACE_WITH_EAP_USERNAME"
+            eap_id = "REPLACE_WITH_EAP_USERNAME"
+        }
+    }
+}
+secrets {
+    eap-vps-vpn {
+        id = "REPLACE_WITH_EAP_USERNAME"
+        secret = "REPLACE_WITH_EAP_PASSWORD"
+    }
+}

@@ -1,0 +1,31 @@
+# Copy outside the build context and mount at /run/vpn/profile.conf (read-only).
+connections {
+    vps-vpn {
+        version = 2
+        remote_addrs = 218.255.191.74
+        vips = 0.0.0.0
+        proposals = default
+        dpd_delay = 5s
+        remote {
+            auth = pubkey
+            # A bare IP is parsed as an IP identity, not an FQDN.
+            id = 218.255.191.74
+            cacerts = rootca.pem
+        }
+        children {
+            internet {
+                reqid = 42020
+                local_ts = dynamic
+                remote_ts = 0.0.0.0/0
+                esp_proposals = default
+                # Task 020 initiates/retries; no trap policy blocks fallback.
+                start_action = none
+                close_action = none
+                dpd_action = clear
+            }
+        }
+    }
+}
+
+# Contains the EAP identity and secret; never bake the real file into an image.
+include /run/vpn/auth.conf

@@ -1,0 +1,1 @@
+docker buildx build --platform linux/arm64 --push -t docker.io/seng0714/oracle-vps-vpn:vpn-001 .

@@ -1,0 +1,10 @@
+# Allow only these non-secret inputs. Runtime files never enter the context.
+*
+!Dockerfile
+!config/
+!config/swanctl.conf
+!config/swanctl-plugins.conf
+!config/profile.conf.example
+!config/auth.conf.example
+!config/lifecycle.conf
+!lifecycle.py

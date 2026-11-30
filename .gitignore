@@ -1,0 +1,12 @@
+.DS_Store
+!.env.example
+# Runtime material belongs outside this directory, even if ignored here.
+.env*
+*.pem
+*.crt
+*.cert
+*.key
+auth.conf
+profile.conf
+runtime/
+secrets/
