@@ -152,3 +152,17 @@ reply confirms end-to-end access.
 To attach an application, add it to the same Compose project and set
 `network_mode: "service:vpn"`. The `frontend-test` service shows how to
 wait for VPN health before starting.
+
+## Summary
+
+- **The VPN sidecar** is a Docker service that gives attached application
+  containers a shared route through the IKEv2 VPN.
+- **`frontend-test`** is a one-shot smoke test. It waits for the VPN to
+  become healthy, sends one Azure OpenAI request, prints the reply, and
+  exits. A successful reply verifies access through the allowlisted VPN
+  egress.
+- **Locally**, build the VPN image and run `frontend-test`.
+- **On the VPS**, copy `compose.yaml` and the three VPN runtime files, then
+  pull and start the published image.
+- **In both environments**, `VPN_IMAGE` selects the image and
+  `VPN_RUNTIME_DIR` tells Compose where to find the runtime files.
